@@ -19,7 +19,20 @@ onready var esperant_inici = true
 
 var resolucio_actual: Dictionary = {}
 var partida_guanyada: bool = false
-	
+
+var sospitosos_actius = []
+
+func alternar_sospitos(id_sospitos: String) -> bool:
+	if id_sospitos in sospitosos_actius:
+		sospitosos_actius.erase(id_sospitos)
+		return false # Ya no está activo
+	else:
+		sospitosos_actius.append(id_sospitos)
+		return true # Ahora está activo
+
+func esta_actiu(id_sospitos: String) -> bool:
+	return id_sospitos in sospitosos_actius
+
 func _ready() -> void:			
 	load_suspects_matrix(SUSPECTS_MATRIX_PATH)
 	timer_node = Timer.new()

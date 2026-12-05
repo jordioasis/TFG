@@ -314,5 +314,3 @@ margin_bottom = 99.0
 text = "Elena Boix
 \"La Flama\""
 align = 1
-
-[connection signal="gui_input" from="Containersospitosos/SospitososFila1/Fitxa/TextureRect" to="." method="_on_TextureRect_gui_input"]
