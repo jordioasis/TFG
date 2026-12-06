@@ -145,7 +145,11 @@ func load_case_from_json_string(json_string: String) -> bool:
 
 func tornar_al_menu():
 	get_tree().paused = false
+	print(sospitosos_actius)
+	sospitosos_actius.clear()
+	print(sospitosos_actius)
 	CaseManager.is_game_active = false
+	CaseManager.esperant_inici = true
 	get_tree().change_scene("res://levels/menu/menu.tscn")
 
 
