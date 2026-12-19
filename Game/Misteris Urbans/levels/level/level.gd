@@ -41,7 +41,7 @@ func _on_temps_esgotat() -> void:
 
 func iniciar_partida():
 	hud_instance.hide_textbox()
-	CaseManager.iniciar_temps(300)
+	CaseManager.iniciar_temps(CaseManager.obtenir_temps_missio())
 
 
 func _process(_delta: float) -> void:
