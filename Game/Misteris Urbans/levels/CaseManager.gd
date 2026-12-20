@@ -21,12 +21,13 @@ var resolucio_actual: Dictionary = {}
 var partida_guanyada: bool = false
 
 
-const RUTA_CONFIG = "user://opcions.cfg"
+const RUTA_CONFIG = "res://data/opcions.cfg"
 var sospitosos_actius = []
 var nivell_dificultat = 1 # 0 = Fàcil, 1 = Normal, 2 = Difícil
 var temps_per_nivell = [600, 420, 300] # 10, 7 y 5 minuts en segons
 var volum_master = 1.0 #Valors entre 0.0 i 1.0
 var esta_silenciat = false
+var bus_master = AudioServer.get_bus_index("Master")
 
 func obtenir_temps_missio() -> float:
 	return temps_per_nivell[nivell_dificultat]
@@ -56,6 +57,8 @@ func _ready() -> void:
 func guardar_opcions():
 	var config = ConfigFile.new()
 	
+	volum_master = db2linear(AudioServer.get_bus_volume_db(bus_master))
+	esta_silenciat = AudioServer.is_bus_mute(bus_master)
 	# set_value(sección, clave, valor)
 	config.set_value("joc", "dificultat", nivell_dificultat)
 	config.set_value("audio", "volum", volum_master)
@@ -79,11 +82,11 @@ func cargar_opcions():
 	esta_silenciat = config.get_value("audio", "silenci", false)
 	
 	var bus_master = AudioServer.get_bus_index("Master")
-	AudioServer.set_bus_mute(bus_master, esta_silenciat)
 	
 	if not esta_silenciat and volum_master > 0.01:
 		AudioServer.set_bus_volume_db(bus_master, linear2db(volum_master))		
 
+	AudioServer.set_bus_mute(bus_master, esta_silenciat)
 
 func _on_Timer_timeout() -> void:
 	if not is_game_active:
