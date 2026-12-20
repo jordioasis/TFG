@@ -46,7 +46,7 @@ func _ready():
 	label_next.rect_min_size.x = 330
 	label_next.add_color_override("font_color", Color.black)
 	vbox.add_child(label_next)
-
+	$AudioStreamPlayer.play()
 
 func _unhandled_input(event):
 	if event.is_action_pressed("ui_cancel"):

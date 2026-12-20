@@ -7,9 +7,6 @@ onready var boto_aleatoria =$VBoxContainer/btnAleatoria
 const URL_SERVIDOR = "http://localhost:8000/api/missio" 
 
 
-func _ready() -> void:	
-	pass
-
 
 func _on_btnJugar_pressed():
 	CaseManager.load_case_from_file("res://data/missions/missio_01.json")

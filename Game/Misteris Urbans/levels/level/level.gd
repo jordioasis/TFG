@@ -48,7 +48,7 @@ func _process(_delta: float) -> void:
 	if CaseManager.esperant_inici and Input.is_action_just_pressed("ui_accept"):
 		CaseManager.esperant_inici = false
 		iniciar_partida()
-	mi_label.text = CaseManager.obtir_temps()
+	mi_label.text = CaseManager.obtenir_temps()
 	if !CaseManager.esperant_inici and Input.is_action_just_pressed("obrir_llibreta"):
 		obrir_llibreta()
 	if !CaseManager.esperant_inici and Input.is_action_just_pressed("sospitosos"):

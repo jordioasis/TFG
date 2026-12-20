@@ -25,7 +25,7 @@ const RUTA_CONFIG = "user://opcions.cfg"
 var sospitosos_actius = []
 var nivell_dificultat = 1 # 0 = Fàcil, 1 = Normal, 2 = Difícil
 var temps_per_nivell = [600, 420, 300] # 10, 7 y 5 minuts en segons
-var volum_master = 1.0 # Valor lineal entre 0.0 y 1.0
+var volum_master = 1.0 #Valors entre 0.0 i 1.0
 var esta_silenciat = false
 
 func obtenir_temps_missio() -> float:
@@ -118,7 +118,7 @@ func reanudar_temps() -> void:
 	if time_remaining > 0.0:
 		is_game_active = true
 
-func obtir_temps() -> String:
+func obtenir_temps() -> String:
 	var total_segons: int = int(ceil(time_remaining))
 	var minuts = int(total_segons / 60.0)
 	var segons = int(total_segons % 60)
