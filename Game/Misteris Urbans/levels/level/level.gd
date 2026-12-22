@@ -41,14 +41,14 @@ func _on_temps_esgotat() -> void:
 
 func iniciar_partida():
 	hud_instance.hide_textbox()
-	CaseManager.iniciar_temps(300)
+	CaseManager.iniciar_temps(CaseManager.obtenir_temps_missio())
 
 
 func _process(_delta: float) -> void:
 	if CaseManager.esperant_inici and Input.is_action_just_pressed("ui_accept"):
 		CaseManager.esperant_inici = false
 		iniciar_partida()
-	mi_label.text = CaseManager.obtir_temps()
+	mi_label.text = CaseManager.obtenir_temps()
 	if !CaseManager.esperant_inici and Input.is_action_just_pressed("obrir_llibreta"):
 		obrir_llibreta()
 	if !CaseManager.esperant_inici and Input.is_action_just_pressed("sospitosos"):
@@ -94,13 +94,13 @@ func obrir_acusacio():
 
 func _unhandled_input(event):
 	if event.is_action_pressed("ui_cancel"): # "ui_cancel" viene asignado a ESC por defecto en Godot
-		tornar_al_menu()
+		CaseManager.tornar_al_menu()
 
-func tornar_al_menu():
-	get_tree().paused = false
-	CaseManager.is_game_active = false
-	CaseManager.esperant_inici = true
-	get_tree().change_scene("res://levels/menu/menu.tscn")
+#func tornar_al_menu():
+#	get_tree().paused = false
+#	CaseManager.is_game_active = false
+#	CaseManager.esperant_inici = true
+#	get_tree().change_scene("res://levels/menu/menu.tscn")
 
 func assignar_testimonis_edificis():
 	var edificis: Array = get_tree().get_nodes_in_group("testimoni")

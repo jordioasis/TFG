@@ -20,7 +20,19 @@ onready var esperant_inici = true
 var resolucio_actual: Dictionary = {}
 var partida_guanyada: bool = false
 
+
+const RUTA_CONFIG = "res://data/opcions.cfg"
 var sospitosos_actius = []
+var nivell_dificultat = 1 # 0 = Fàcil, 1 = Normal, 2 = Difícil
+var temps_per_nivell = [600, 420, 300] # 10, 7 y 5 minuts en segons
+var volum_master = 1.0 #Valors entre 0.0 i 1.0
+var esta_silenciat = false
+var bus_master = AudioServer.get_bus_index("Master")
+
+func obtenir_temps_missio() -> float:
+	return temps_per_nivell[nivell_dificultat]
+
+
 
 func alternar_sospitos(id_sospitos: String) -> bool:
 	if id_sospitos in sospitosos_actius:
@@ -40,7 +52,40 @@ func _ready() -> void:
 	timer_node.one_shot = false
 	timer_node.connect("timeout", self, "_on_Timer_timeout")
 	add_child(timer_node) 
+	cargar_opcions()
 
+func guardar_opcions():
+	var config = ConfigFile.new()
+	
+	volum_master = db2linear(AudioServer.get_bus_volume_db(bus_master))
+	esta_silenciat = AudioServer.is_bus_mute(bus_master)
+	# set_value(sección, clave, valor)
+	config.set_value("joc", "dificultat", nivell_dificultat)
+	config.set_value("audio", "volum", volum_master)
+	config.set_value("audio", "silenci", esta_silenciat)
+	
+	# Guarda el archivo en disco
+	var err = config.save(RUTA_CONFIG)
+	if err != OK:
+		print("Error al guardar opciones: ", err)
+		
+
+func cargar_opcions():
+	var config = ConfigFile.new()
+	var err = config.load(RUTA_CONFIG)
+	
+	if err != OK:
+		return
+
+	nivell_dificultat = config.get_value("joc", "dificultat", 1)
+	volum_master = config.get_value("audio", "volum", 1.0)
+	esta_silenciat = config.get_value("audio", "silenci", false)
+	
+	
+	if not esta_silenciat and volum_master > 0.01:
+		AudioServer.set_bus_volume_db(bus_master, linear2db(volum_master))		
+
+	AudioServer.set_bus_mute(bus_master, esta_silenciat)
 
 func _on_Timer_timeout() -> void:
 	if not is_game_active:
@@ -75,7 +120,7 @@ func reanudar_temps() -> void:
 	if time_remaining > 0.0:
 		is_game_active = true
 
-func obtir_temps() -> String:
+func obtenir_temps() -> String:
 	var total_segons: int = int(ceil(time_remaining))
 	var minuts = int(total_segons / 60.0)
 	var segons = int(total_segons % 60)
@@ -129,9 +174,8 @@ func load_case_from_json_string(json_string: String) -> bool:
 	resolucio_actual = current_case_data.get("resolucio", {})
 	collected_clues.clear()
 	
-	# Extraer metadatos y tiempo límite (por defecto 300s = 5 min)
 	var metadatos: Dictionary = current_case_data.get("metadatos", {})
-	time_remaining = metadatos.get("temps_limit_segons", 300)
+	time_remaining = metadatos.get("temps_limit_segons", obtenir_temps_missio())
 	
 	is_game_active = true
 	esperant_inici = true
@@ -145,7 +189,11 @@ func load_case_from_json_string(json_string: String) -> bool:
 
 func tornar_al_menu():
 	get_tree().paused = false
+	print(sospitosos_actius)
+	sospitosos_actius.clear()
+	print(sospitosos_actius)
 	CaseManager.is_game_active = false
+	CaseManager.esperant_inici = true
 	get_tree().change_scene("res://levels/menu/menu.tscn")
 
 

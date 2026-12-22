@@ -1,0 +1,129 @@
+{
+  "missio": {
+    "id": "MIS-10",
+    "titol": "La Partitura Perdida",
+    "descripcio": "Un misteri s'ha adoben a l'escenari d'un teatre d'òpera històrica. La partitura original ha desaparegut, i la única pista és un sentit de sospit sobre els 8 testimonis que van estar present durant el dia de la desaparició."
+  },
+  "resolucio": {
+    "culpable_id": "SOSP-01",
+    "lloc_ocultacio": "Est",
+    "explicacio": "Marc Vila (L'Ombra) s'oculta al sector Est. El testimoni TEST-06 (Joan Roca (Musicòleg)) mentia (afirmava que NO PORTAVA / NO TENIA bigotis), com va avisar el testimoni TEST-02."
+  },
+  "objectes_mapa": [
+    {
+      "id": "OBJ-01",
+      "nom": "Ulleres UV",
+      "descripcio": "Permeten llegir missatges escrits amb tinta invisible."
+    },
+    {
+      "id": "OBJ-02",
+      "nom": "Lupa de Detectiu",
+      "descripcio": "Permet examinar empremtes dactilars i detalls fins."
+    },
+    {
+      "id": "OBJ-03",
+      "nom": "Decodificador",
+      "descripcio": "Traductor de claus i notes encriptades."
+    }
+  ],
+  "testimonis": [
+    {
+      "id": "TEST-01",
+      "nom": "Sílvia Martí (Director)",
+      "posicio_spawn_id": 1,
+      "tipus_testimoni": "pista_caracteristica",
+      "objecte_requerit_id": "OBJ-02",
+      "missatge_sense_objecte": "Hi ha una pista, necessite la lupa de detectiu.",
+      "pista": {
+        "caracteristica": "barret",
+        "valor_afirmat": true,
+        "text": "Vaig veure'l, el sospitós, amb un barret"
+      }
+    },
+    {
+      "id": "TEST-02",
+      "nom": "Pau Ferrer (Intendent)",
+      "posicio_spawn_id": 2,
+      "tipus_testimoni": "pista_refutacio",
+      "objecte_requerit_id": null,
+      "missatge_sense_objecte": null,
+      "pista": {
+        "testigo_refutado_id": "TEST-06",
+        "text": "No et refiïs del testimoni TEST-06 (Joan Roca (Musicòleg)): ha mentit i la realitat és el contrari."
+      }
+    },
+    {
+      "id": "TEST-03",
+      "nom": "Albert Prat (Artista)",
+      "posicio_spawn_id": 3,
+      "tipus_testimoni": "pista_caracteristica",
+      "objecte_requerit_id": null,
+      "missatge_sense_objecte": null,
+      "pista": {
+        "caracteristica": "cicatriu",
+        "valor_afirmat": false,
+        "text": "Vaig veure el sospitós, no tenia cicatrius."
+      }
+    },
+    {
+      "id": "TEST-04",
+      "nom": "Ferran Costa (Asistente)",
+      "posicio_spawn_id": 4,
+      "tipus_testimoni": "sense_valor",
+      "objecte_requerit_id": null,
+      "missatge_sense_objecte": null,
+      "pista": {
+        "text": "He de pensar en els dies que passen a la oficina, amb la música de l'òpera al cor."
+      }
+    },
+    {
+      "id": "TEST-05",
+      "nom": "Txell Riera (Auditor)",
+      "posicio_spawn_id": 5,
+      "tipus_testimoni": "sense_valor",
+      "objecte_requerit_id": null,
+      "missatge_sense_objecte": null,
+      "pista": {
+        "text": "He fet un balanç de les dades de l'auditor de la companyia. El que falta és una partitura per a la peça d'òpera."
+      }
+    },
+    {
+      "id": "TEST-06",
+      "nom": "Joan Roca (Musicòleg)",
+      "posicio_spawn_id": 6,
+      "tipus_testimoni": "pista_caracteristica",
+      "objecte_requerit_id": "OBJ-01",
+      "missatge_sense_objecte": "He trobat una pista, necessiteu 'Ulleres UV'!",
+      "pista": {
+        "caracteristica": "bigotis",
+        "valor_afirmat": false,
+        "text": "El sospitós va passar per aquí sense bigotis."
+      }
+    },
+    {
+      "id": "TEST-07",
+      "nom": "Gemma Mas (Técnica)",
+      "posicio_spawn_id": 7,
+      "tipus_testimoni": "pista_ubicacio",
+      "objecte_requerit_id": null,
+      "missatge_sense_objecte": null,
+      "pista": {
+        "lugar": "Est",
+        "text": "El sector Est és el lloc possible per a l'assalt."
+      }
+    },
+    {
+      "id": "TEST-08",
+      "nom": "Mireia Bosch (Secretari)",
+      "posicio_spawn_id": 8,
+      "tipus_testimoni": "pista_caracteristica",
+      "objecte_requerit_id": "OBJ-03",
+      "missatge_sense_objecte": "He trobat una pista, necessiteu un Decodificador.",
+      "pista": {
+        "caracteristica": "ulleres",
+        "valor_afirmat": false,
+        "text": "El sospitós no tenia ulleres"
+      }
+    }
+  ]
+}

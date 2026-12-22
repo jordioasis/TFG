@@ -7,9 +7,6 @@ onready var boto_aleatoria =$VBoxContainer/btnAleatoria
 const URL_SERVIDOR = "http://localhost:8000/api/missio" 
 
 
-func _ready() -> void:	
-	pass
-
 
 func _on_btnJugar_pressed():
 	CaseManager.load_case_from_file("res://data/missions/missio_01.json")
@@ -17,11 +14,10 @@ func _on_btnJugar_pressed():
 
 
 func _on_btnAleatoria_pressed():
-	# Desactivamos el botón mientras carga para evitar dobles clics
+	# Evitem dobles clicks
 	boto_aleatoria.disabled = true
 	boto_aleatoria.text = "Carregant cas..."
 	
-	# Hacemos la petición GET
 
 	var error = http_request.request(URL_SERVIDOR)
 
@@ -50,6 +46,10 @@ func _on_HTTPRequest_request_completed(result: int, response_code: int, _headers
 	var carrega_correcta: bool = CaseManager.load_case_from_json_string(json_string)
 	
 	if carrega_correcta:
-		get_tree().change_scene("res://levels/level/Level.tscn")
+		get_tree().change_scene("res://levels/level/level.tscn")
 	else:
 		boto_aleatoria.text = "Error en les dades del cas"
+
+
+func _on_btnOpcions_pressed():
+	$VBoxContainer/btnOpcions/CanvasLayer.visible = true
