@@ -46,7 +46,7 @@ func _on_HTTPRequest_request_completed(result: int, response_code: int, _headers
 	var carrega_correcta: bool = CaseManager.load_case_from_json_string(json_string)
 	
 	if carrega_correcta:
-		get_tree().change_scene("res://levels/level/Level.tscn")
+		get_tree().change_scene("res://levels/level/level.tscn")
 	else:
 		boto_aleatoria.text = "Error en les dades del cas"
 
