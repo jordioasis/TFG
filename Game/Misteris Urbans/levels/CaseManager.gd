@@ -81,7 +81,6 @@ func cargar_opcions():
 	volum_master = config.get_value("audio", "volum", 1.0)
 	esta_silenciat = config.get_value("audio", "silenci", false)
 	
-	var bus_master = AudioServer.get_bus_index("Master")
 	
 	if not esta_silenciat and volum_master > 0.01:
 		AudioServer.set_bus_volume_db(bus_master, linear2db(volum_master))		
@@ -175,7 +174,6 @@ func load_case_from_json_string(json_string: String) -> bool:
 	resolucio_actual = current_case_data.get("resolucio", {})
 	collected_clues.clear()
 	
-	# Extraer metadatos y tiempo límite (por defecto 300s = 5 min)
 	var metadatos: Dictionary = current_case_data.get("metadatos", {})
 	time_remaining = metadatos.get("temps_limit_segons", obtenir_temps_missio())
 	

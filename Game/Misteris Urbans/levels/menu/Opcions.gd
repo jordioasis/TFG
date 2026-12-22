@@ -11,7 +11,7 @@ var carregant = false
 func _ready():
 	carregant = true
 	opcio_dificultat.clear()
-	opcio_dificultat.add_item("Fácil (10 min)", 0)
+	opcio_dificultat.add_item("Fàcil (10 min)", 0)
 	opcio_dificultat.add_item("Normal (7 min)", 1)
 	opcio_dificultat.add_item("Difícil (5 min)", 2)
 	
